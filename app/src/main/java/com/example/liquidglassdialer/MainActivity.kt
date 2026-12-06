@@ -176,9 +176,9 @@ private const val Q_VERSION = 29
 @Composable
 private fun PhoneEntryList(entries: List<PhoneEntry>, fg: Color, muted: Color, onSelect: (String) -> Unit) {
     if (entries.isEmpty()) {
-        Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) { Text("No entries to show", color = muted) }
+        Box(Modifier.fillMaxWidth().fillMaxHeight(0.7f), contentAlignment = Alignment.Center) { Text("No entries to show", color = muted) }
     } else {
-        LazyColumn(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+        LazyColumn(Modifier.fillMaxWidth().fillMaxHeight(0.7f), verticalArrangement = Arrangement.spacedBy(9.dp)) {
             items(entries) { entry ->
                 Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color.White.copy(alpha = .09f)).border(1.dp, Color.White.copy(alpha = .14f), RoundedCornerShape(18.dp)).clickable { onSelect(entry.number) }.padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(entry.title, color = fg, fontWeight = FontWeight.Medium)
